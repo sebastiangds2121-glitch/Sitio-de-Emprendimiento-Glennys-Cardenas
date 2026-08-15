@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StampCraft | Sellos Personalizados y Corporativos</title>
+    <style>
+        /* Variables y Estilos Base */
+        :root {
+            --color-primary: #1e3a8a;
+            --color-secondary: #dc2626;
+            --color-bg: #f8fafc;
+            --color-card: #ffffff;
+            --color-text: #1e293b;
+            --color-text-muted: #64748b;
+            --color-whatsapp: #25d366;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        /* Header / Navegación */
+        header {
+            background-color: var(--color-card);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--color-text);
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-secondary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(30, 58, 138, 0.85), rgba(30, 58, 138, 0.85)), 
+                        url('https://images.unsplash.com/photo-1586075010923-2dd4570fb338?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            color: white;
+            text-align: center;
+            padding: 5rem 1rem;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 1.8rem;
+            opacity: 0.95;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--color-secondary);
+            color: white;
+            padding: 0.85rem 1.75rem;
+            border-radius: 0.375rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.2s, transform 0.1s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background-color: #b91c1c;
+            transform: translateY(-2px);
+        }
+
+        .btn-ws {
+            background-color: var(--color-whatsapp);
+        }
+
+        .btn-ws:hover {
+            background-color: #1eb954;
+        }
+
+        /* Catálogo de Productos */
+        .products-section {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 1rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            font-size: 2.2rem;
+            color: var(--color-primary);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background-color: var(--color-card);
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .product-content {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: space-between;
+            text-align: center;
+        }
+
+        .product-title {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--color-primary);
+        }
+
+        .product-desc {
+            color: var(--color-text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .product-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+        }
+
+        /* Formulario de Pedido Personalizado */
+        .order-section {
+            background-color: var(--color-card);
+            max-width: 700px;
+            margin: 4rem auto;
+            padding: 2.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group input, 
+        .form-group select, 
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 0.375rem;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus, 
+        .form-group select:focus, 
+        .form-group textarea:focus {
+            border-color: var(--color-primary);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--color-primary);
+            color: white;
+            text-align: center;
+            padding: 2.5rem 1rem;
+            margin-top: 4rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navegación -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                ??? StampCraft
+            </div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#productos">Catálogo</a></li>
+                <li><a href="#pedidos">Pedido Personalizado</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Sección Principal / Hero -->
+    <section class="hero" id="inicio">
+        <h1>Sellos de Goma Personalizados en Minutos</h1>
+        <p>Corporativos, escolares, fechadores y para ropa. Alta calidad y precisión garantizada.</p>
+        <a href="#pedidos" class="btn">Cotiza tu Sello Ahora</a>
+    </section>
+
+    <!-- Catálogo de Productos -->
+    <section class="products-section" id="productos">
+        <h2 class="section-title">Nuestros Tipos de Sellos</h2>
+        <div class="product-grid">
+            
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1586075010923-2dd4570fb338?auto=format&fit=crop&w=600&q=80" alt="Sello Automático Corporativo" class="product-img">
+                <div class="product-content">
+                    <div>
+                        <h3 class="product-title">Sellos Automáticos</h3>
+                        <p class="product-desc">Prácticos e limpios. Mecanismo autointintable perfecto para oficina, firmas rápidas y uso frecuente.</p>
+                    </div>
+                    <div>
+                        <div class="product-price">Desde $15.00</div>
+                        <a href="#pedidos" class="btn">Pedir Este Modelo</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1616469829941-c7200edec809?auto=format&fit=crop&w=600&q=80" alt="Sello Artesanal de Madera" class="product-img">
+                <div class="product-content">
+                    <div>
+                        <h3 class="product-title">Sellos de Madera</h3>
+                        <p class="product-desc">Estilo artesanal y duradero. Base de madera noble ideal para empaques kraft, bolsas e imagen de marca.</p>
+                    </div>
+                    <div>
+                        <div class="product-price">Desde $10.00</div>
+                        <a href="#pedidos" class="btn">Pedir Este Modelo</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=600&q=80" alt="Sello Textil para Ropa" class="product-img">
+                <div class="product-content">
+                    <div>
+                        <h3 class="product-title">Sellos para Ropa</h3>
+                        <p class="product-desc">Especial para telas y etiquetas. Tinta especial indeleble resistente a lavados para uniformes y prendas.</p>
+                    </div>
+                    <div>
+                        <div class="product-price">Desde $18.00</div>
+                        <a href="#pedidos" class="btn">Pedir Este Modelo</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=600&q=80" alt="Sello Fechador y Numerador" class="product-img">
+                <div class="product-content">
+                    <div>
+                        <h3 class="product-title">Fechadores y Numeradores</h3>
+                        <p class="product-desc">Mecanismos giratorios ajustables para marcar fechas de recepción, vencimiento y foliación de documentos.</p>
+                    </div>
+                    <div>
+                        <div class="product-price">Desde $12.00</div>
+                        <a href="#pedidos" class="btn">Pedir Este Modelo</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Formulario de Pedido/Contacto -->
+    <section class="order-section" id="pedidos">
+        <h2 class="section-title">Solicita tu Sello Personalizado</h2>
+        <form id="formCotizacion">
+            <div class="form-group">
+                <label for="nombre">Nombre completo</label>
+                <input type="text" id="nombre" required placeholder="Ej. Ana García">
+            </div>
+
+            <div class="form-group">
+                <label for="telefono">Número de teléfono / WhatsApp del cliente</label>
+                <input type="tel" id="telefono" required placeholder="Ej. +57 300 000 0000">
+            </div>
+
+            <!-- Campo de Correo Opcional -->
+            <div class="form-group">
+                <label for="email">Correo electrónico <small style="color: var(--color-text-muted); font-weight: normal;">(Opcional)</small></label>
+                <input type="email" id="email" placeholder="correo@ejemplo.com">
+            </div>
+
+            <div class="form-group">
+                <label for="tipo">Tipo de sello que deseas</label>
+                <select id="tipo" required>
+                    <option value="">Selecciona un tipo</option>
+                    <option value="Sello Automático">Sello Automático</option>
+                    <option value="Sello de Madera">Sello de Madera</option>
+                    <option value="Sello para Ropa / Textil">Sello para Ropa / Textil</option>
+                    <option value="Fechador / Numerador">Fechador / Numerador</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="detalles">Texto o detalles del diseño</label>
+                <textarea id="detalles" rows="4" placeholder="Escribe aquí el texto que llevará tu sello (Nombres, cargos, logos, dimensiones, etc.)" required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-ws" style="width: 100%;">Enviar Cotización por WhatsApp</button>
+        </form>
+    </section>
+
+    <!-- Pie de página -->
+    <footer>
+        <p>&copy; 2026 StampCraft. Todos los derechos reservados.</p>
+        <p><small>Envíos a todo el país | Atención de Lunes a Viernes</small></p>
+    </footer>
+
+    <!-- Script de WhatsApp -->
+    <script>
+        document.getElementById('formCotizacion').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Número receptor (Tu mamá)
+            const numeroMama = '573046363505';
+
+            // Capturar datos del formulario
+            const nombre = document.getElementById('nombre').value;
+            const telefono = document.getElementById('telefono').value;
+            const emailInput = document.getElementById('email').value.trim();
+            const email = emailInput !== '' ? emailInput : 'No proporcionado';
+            const tipo = document.getElementById('tipo').value;
+            const detalles = document.getElementById('detalles').value;
+
+            // Mensaje formateado
+            const mensaje = `*¡Hola! Solicitud de Cotización de Sello*%0A%0A` +
+                            `*Cliente:* ${nombre}%0A` +
+                            `*Teléfono:* ${telefono}%0A` +
+                            `*Correo:* ${email}%0A` +
+                            `*Tipo de sello:* ${tipo}%0A` +
+                            `*Detalles del diseño:* ${detalles}`;
+
+            // Abrir WhatsApp
+            const urlWhatsApp = `https://wa.me/${numeroMama}?text=${mensaje}`;
+            window.open(urlWhatsApp, '_blank');
+        });
+    </script>
+
+</body>
+</html>
